@@ -92,6 +92,22 @@
         vp.insertBefore(fig,arrow);
         slides.push(fig);
       });
+      /* THE CTP LINEAGE hero for Drazen, staggered mid-rotator (slide 90),
+         far from both Great Pyramid heroes (slides 2 and last). */
+      var lfig=document.createElement('figure');
+      lfig.className='hero-slide';
+      lfig.setAttribute('data-caption','THE CTP LINEAGE \u2014 Tesla predicted. Drazen discovered. Resofactor continues.');
+      lfig.setAttribute('data-href','/articles/2026-09-09-the-unsung-successor-to-nikola-tesla/');
+      var llink=document.createElement('a');
+      llink.className='hero-link'; llink.href='/articles/2026-09-09-the-unsung-successor-to-nikola-tesla/';
+      llink.setAttribute('aria-label','THE CTP LINEAGE \u2014 The Unsung Successor to Nikola Tesla');
+      var limg=document.createElement('img');
+      limg.setAttribute('data-src','/assets/hero/hero-ctp-lineage.jpg');
+      limg.alt='THE CTP LINEAGE \u2014 Nikola Tesla and Drazen Premate';
+      limg.loading='lazy'; limg.decoding='async'; limg.width=1920; limg.height=1080;
+      llink.appendChild(limg); lfig.appendChild(llink);
+      vp.insertBefore(lfig,arrow);
+      slides.splice(89,0,lfig);
       /* Great Pyramid hero B, staggered at the very end of the rotator,
          far from hero A (slide 2): links to the project corporate site. */
       var gfig=document.createElement('figure');
