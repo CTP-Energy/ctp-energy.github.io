@@ -92,6 +92,22 @@
         vp.insertBefore(fig,arrow);
         slides.push(fig);
       });
+      /* Great Pyramid hero B, staggered at the very end of the rotator,
+         far from hero A (slide 2): links to the project corporate site. */
+      var gfig=document.createElement('figure');
+      gfig.className='hero-slide';
+      gfig.setAttribute('data-caption','CTP: The Great Pyramid Project & Campus\u2122 \u2014 Visit the project website');
+      gfig.setAttribute('data-href','https://ctp-tgp.github.io/');
+      var glink=document.createElement('a');
+      glink.className='hero-link'; glink.href='https://ctp-tgp.github.io/';
+      glink.setAttribute('aria-label','CTP: The Great Pyramid Project and Campus \u2014 visit the project website');
+      var gimg=document.createElement('img');
+      gimg.setAttribute('data-src','/assets/hero/hero-great-pyramid-site.jpg');
+      gimg.alt='CTP: The Great Pyramid Project and Campus \u2014 night view with twin beams';
+      gimg.loading='lazy'; gimg.decoding='async'; gimg.width=1920; gimg.height=1080;
+      glink.appendChild(gimg); gfig.appendChild(glink);
+      vp.insertBefore(gfig,arrow);
+      slides.push(gfig);
       load(cur+1);
       if(cnt)cnt.textContent=(cur+1)+' / '+slides.length;
     }).catch(function(){});
