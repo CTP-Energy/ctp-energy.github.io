@@ -1,0 +1,18 @@
+{{ define "main" }}
+<div class="layout" id="top">
+{{ partial "sidebar-left.html" . }}
+<main class="col col-center">
+  <section class="block" aria-label="{{ .Title }}">
+    <div class="block-title">{{ .Title }}</div>
+    <div class="block-body">
+{{ .Content }}
+{{ range .Pages.ByDate.Reverse }}
+      <p><a href="{{ .RelPermalink }}"><b>{{ .Title }}</b></a>{{ with .Date }} — {{ .Format "January 2, 2006" }}{{ end }}</p>
+{{ with .Description }}      <p>{{ . }}</p>
+{{ end }}{{ end }}
+    </div>
+  </section>
+</main>
+{{ partial "sidebar-right.html" . }}
+</div>
+{{ end }}

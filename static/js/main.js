@@ -1,0 +1,112 @@
+(function(){
+  "use strict";
+
+  /* ---------- Theme: all 57 CTPVerse themes ---------- */
+  var themeSelect = document.getElementById('themeSelect');
+  var THEME_KEY = 'ctp-energy-theme';
+  function applyTheme(){
+    document.documentElement.setAttribute('data-theme', themeSelect.value);
+    try{ localStorage.setItem(THEME_KEY, themeSelect.value); }catch(e){}
+  }
+  var currentTheme = document.documentElement.getAttribute('data-theme');
+  if(currentTheme){
+    for(var i=0;i<themeSelect.options.length;i++){
+      if(themeSelect.options[i].value===currentTheme){ themeSelect.value=currentTheme; break; }
+    }
+  }
+  themeSelect.addEventListener('change', applyTheme);
+  themeSelect.addEventListener('input', applyTheme);
+
+  /* ---------- Width: Nuke / Full toggle button, left of the theme picker —
+     the head bootstrap already applied the width (?width= param, then the
+     shared ctp-width key), so this only syncs the button and toggles. ---------- */
+  var widthBtn = document.getElementById('widthToggle');
+  function syncWidthBtn(){
+    var isFull = document.documentElement.getAttribute('data-width') === 'full';
+    widthBtn.textContent = isFull ? 'WIDTH: Full' : 'WIDTH: Nuke';
+    widthBtn.setAttribute('aria-pressed', isFull ? 'true' : 'false');
+  }
+  syncWidthBtn();
+  widthBtn.addEventListener('click', function(){
+    var current = document.documentElement.getAttribute('data-width') || 'nuke';
+    var next = current === 'full' ? 'nuke' : 'full';
+    document.documentElement.setAttribute('data-width', next);
+    try{ localStorage.setItem('ctp-width', next); }catch(e){}
+    syncWidthBtn();
+  });
+
+  /* ---------- Hero rotator ----------
+     3 standing hero slides, then every Articles-tab article (newest first)
+     from /assets/hero/articles.json — first image cover-cropped into the
+     same 16:9 viewport, Orbitron title link in the caption bar, whole
+     slide links to the article. Article images load lazily: only the
+     current + next slide get a src, so 240 slides cost no extra page load. */
+  var vp=document.getElementById('heroViewport');
+  if(vp){
+    var slides=Array.prototype.slice.call(vp.querySelectorAll('.hero-slide')), cap=document.getElementById('heroCaption'), cnt=document.getElementById('heroCount'), cur=0, timer=null, swipeAt=0;
+    function load(i){
+      var s=slides[(i+slides.length)%slides.length]; if(!s)return;
+      var img=s.querySelector('img[data-src]');
+      if(img){img.src=img.getAttribute('data-src');img.removeAttribute('data-src');}
+    }
+    function caption(){
+      if(!cap)return;
+      cap.textContent=slides[cur].getAttribute('data-caption')||'';
+      var href=slides[cur].getAttribute('data-href');
+      if(href){cap.setAttribute('href',href);}else{cap.removeAttribute('href');}
+    }
+    function show(n){
+      var prev=slides[cur]; cur=(n+slides.length)%slides.length;
+      load(cur); load(cur+1);
+      prev.classList.remove('is-active'); prev.classList.add('is-leaving');
+      slides[cur].classList.add('is-active');
+      setTimeout(function(){prev.classList.remove('is-leaving');},1100);
+      caption();
+      if(cnt)cnt.textContent=(cur+1)+' / '+slides.length;
+    }
+    function auto(){timer=setInterval(function(){show(cur+1);},6000);}
+    function reset(){clearInterval(timer);auto();}
+    var p=document.getElementById('heroPrev'),x=document.getElementById('heroNext');
+    if(p)p.addEventListener('click',function(){show(cur-1);reset();});
+    if(x)x.addEventListener('click',function(){show(cur+1);reset();});
+    var sx=null;
+    vp.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+    vp.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40){swipeAt=Date.now();show(cur+(d<0?1:-1));reset();}sx=null;},{passive:true});
+    /* A swipe must not fall through as a tap on the article link. */
+    vp.addEventListener('click',function(e){if(Date.now()-swipeAt<500){e.preventDefault();e.stopPropagation();}},true);
+    caption();
+    auto();
+    fetch('/assets/hero/articles.json').then(function(r){return r.json();}).then(function(list){
+      var arrow=vp.querySelector('.hero-arrow');
+      list.forEach(function(a){
+        var fig=document.createElement('figure');
+        fig.className='hero-slide';
+        fig.setAttribute('data-caption',a.title);
+        fig.setAttribute('data-href',a.url);
+        var link=document.createElement('a');
+        link.className='hero-link'; link.href=a.url; link.setAttribute('aria-label',a.title);
+        var img=document.createElement('img');
+        img.setAttribute('data-src',a.img); img.alt=a.title;
+        img.loading='lazy'; img.decoding='async'; img.width=1920; img.height=1080;
+        link.appendChild(img); fig.appendChild(link);
+        vp.insertBefore(fig,arrow);
+        slides.push(fig);
+      });
+      load(cur+1);
+      if(cnt)cnt.textContent=(cur+1)+' / '+slides.length;
+    }).catch(function(){});
+  }
+  /* ---------- CTPVerse site rotator (bottom left) ---------- */
+  var rot=document.getElementById('siteRotator');
+  if(rot){
+    var sites=[["CTPVerse","https://ctpverse.github.io/"],["Club CTP","https://club-ctp.github.io/"],["CTP Magazine","https://ctp-magazine.github.io/"],["CTP Space Systems","https://ctp-space-systems.github.io/"],["CTP-EOS","https://ctp-eos.github.io/"],["CTPETEAMS","https://ctpeteams.github.io/"],["CTPENN","https://ctpenn.github.io/"],["CTP Music","https://ctp-music.github.io/"],["CTP-PSY","https://ctp-psy.github.io/"],["CTP University","https://ctp-university.github.io/"]];
+    var ri=0,rc=document.getElementById('siteRotCount'),rt=null;
+    function rshow(n){ri=(n+sites.length)%sites.length;rot.textContent=sites[ri][0];rot.href=sites[ri][1];if(rc)rc.textContent=(ri+1)+' / '+sites.length;}
+    function rauto(){rt=setInterval(function(){rshow(ri+1);},4000);}
+    function rreset(){clearInterval(rt);rauto();}
+    var rp=document.getElementById('siteRotPrev'),rx=document.getElementById('siteRotNext');
+    if(rp)rp.addEventListener('click',function(){rshow(ri-1);rreset();});
+    if(rx)rx.addEventListener('click',function(){rshow(ri+1);rreset();});
+    rauto();
+  }
+})();

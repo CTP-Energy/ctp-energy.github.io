@@ -1,0 +1,7 @@
+baseURL = "https://ctp-energy.github.io/"
+title = "CTP Energy"
+languageCode = "en"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term", "RSS"]
+[markup.goldmark.renderer]
+  unsafe = true
