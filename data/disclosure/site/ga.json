@@ -1,0 +1,354 @@
+{
+ "status": "ok",
+ "updated": "2026-12-19",
+ "realtime": [],
+ "range": "last 28 days",
+ "totals": {
+  "visitors": 27,
+  "sessions": 44,
+  "pageviews": 75
+ },
+ "daily": [
+  {
+   "date": "2026-12-15",
+   "activeUsers": 4,
+   "sessions": 5,
+   "screenPageViews": 13
+  },
+  {
+   "date": "2026-12-16",
+   "activeUsers": 6,
+   "sessions": 16,
+   "screenPageViews": 27
+  },
+  {
+   "date": "2026-12-17",
+   "activeUsers": 10,
+   "sessions": 12,
+   "screenPageViews": 17
+  },
+  {
+   "date": "2026-12-18",
+   "activeUsers": 7,
+   "sessions": 11,
+   "screenPageViews": 18
+  }
+ ],
+ "sources": [
+  {
+   "source": "(direct) / (none)",
+   "sessions": 41
+  },
+  {
+   "source": "lnkd.in / referral",
+   "sessions": 2
+  },
+  {
+   "source": "linkedin.com / referral",
+   "sessions": 1
+  }
+ ],
+ "top_pages": [
+  {
+   "page": "/",
+   "screenPageViews": 49
+  },
+  {
+   "page": "/staff/",
+   "screenPageViews": 14
+  },
+  {
+   "page": "/blog/",
+   "screenPageViews": 4
+  },
+  {
+   "page": "/dev-record/2026-12-18-analytics-lumirel/",
+   "screenPageViews": 2
+  },
+  {
+   "page": "/articles/implications-of-ctp-energy-science-second-interpretation/",
+   "screenPageViews": 1
+  },
+  {
+   "page": "/contact/",
+   "screenPageViews": 1
+  },
+  {
+   "page": "/dev-record/2026-11-30-record-to-date/",
+   "screenPageViews": 1
+  },
+  {
+   "page": "/ecosystem/",
+   "screenPageViews": 1
+  },
+  {
+   "page": "/organization/",
+   "screenPageViews": 1
+  },
+  {
+   "page": "/ufo-uap-tranche/tranche-03/",
+   "screenPageViews": 1
+  }
+ ],
+ "devices": [
+  {
+   "device": "desktop",
+   "activeUsers": 11
+  },
+  {
+   "device": "mobile",
+   "activeUsers": 11
+  }
+ ],
+ "summary": {
+  "totalUsers": 22,
+  "newUsers": 22,
+  "activeUsers": 22,
+  "engagedSessions": 20,
+  "engagementRate": 0.45454545454545453,
+  "averageSessionDuration": 256.9622530909091,
+  "bounceRate": 0.5454545454545454,
+  "eventCount": 187,
+  "keyEvents": 0,
+  "screenPageViewsPerSession": 1.7045454545454546,
+  "sessionsPerUser": 2.0
+ },
+ "countries": [
+  {
+   "country": "United States",
+   "activeUsers": 10,
+   "sessions": 32
+  },
+  {
+   "country": "China",
+   "activeUsers": 5,
+   "sessions": 5
+  },
+  {
+   "country": "Germany",
+   "activeUsers": 2,
+   "sessions": 2
+  },
+  {
+   "country": "(not set)",
+   "activeUsers": 1,
+   "sessions": 1
+  },
+  {
+   "country": "Belarus",
+   "activeUsers": 1,
+   "sessions": 1
+  },
+  {
+   "country": "Seychelles",
+   "activeUsers": 1,
+   "sessions": 1
+  },
+  {
+   "country": "Singapore",
+   "activeUsers": 1,
+   "sessions": 1
+  },
+  {
+   "country": "Sweden",
+   "activeUsers": 1,
+   "sessions": 1
+  }
+ ],
+ "cities": [
+  {
+   "city": "San Antonio",
+   "activeUsers": 2,
+   "sessions": 10
+  },
+  {
+   "city": "Tampa",
+   "activeUsers": 1,
+   "sessions": 6
+  },
+  {
+   "city": "Beijing",
+   "activeUsers": 5,
+   "sessions": 5
+  },
+  {
+   "city": "Miami",
+   "activeUsers": 2,
+   "sessions": 5
+  },
+  {
+   "city": "(not set)",
+   "activeUsers": 3,
+   "sessions": 3
+  },
+  {
+   "city": "Clearwater",
+   "activeUsers": 1,
+   "sessions": 2
+  },
+  {
+   "city": "Covington",
+   "activeUsers": 1,
+   "sessions": 2
+  },
+  {
+   "city": "Minneapolis",
+   "activeUsers": 1,
+   "sessions": 2
+  },
+  {
+   "city": "Berlin",
+   "activeUsers": 1,
+   "sessions": 1
+  },
+  {
+   "city": "Las Vegas Valley",
+   "activeUsers": 1,
+   "sessions": 1
+  }
+ ],
+ "browsers": [
+  {
+   "browser": "Chrome",
+   "activeUsers": 15,
+   "sessions": 29
+  },
+  {
+   "browser": "Samsung Internet",
+   "activeUsers": 1,
+   "sessions": 9
+  },
+  {
+   "browser": "Android Webview",
+   "activeUsers": 2,
+   "sessions": 2
+  },
+  {
+   "browser": "Safari",
+   "activeUsers": 2,
+   "sessions": 2
+  },
+  {
+   "browser": "Safari (in-app)",
+   "activeUsers": 2,
+   "sessions": 2
+  }
+ ],
+ "systems": [
+  {
+   "system": "Android",
+   "activeUsers": 7,
+   "sessions": 28
+  },
+  {
+   "system": "Windows",
+   "activeUsers": 8,
+   "sessions": 8
+  },
+  {
+   "system": "iOS",
+   "activeUsers": 4,
+   "sessions": 5
+  },
+  {
+   "system": "Macintosh",
+   "activeUsers": 2,
+   "sessions": 2
+  },
+  {
+   "system": "Linux",
+   "activeUsers": 1,
+   "sessions": 1
+  }
+ ],
+ "channels": [
+  {
+   "channel": "Direct",
+   "sessions": 41,
+   "engagedSessions": 19
+  },
+  {
+   "channel": "Organic Social",
+   "sessions": 3,
+   "engagedSessions": 1
+  }
+ ],
+ "landing_pages": [
+  {
+   "page": "/",
+   "sessions": 27,
+   "engagedSessions": 16
+  },
+  {
+   "page": "/staff",
+   "sessions": 6,
+   "engagedSessions": 3
+  },
+  {
+   "page": "/blog",
+   "sessions": 4,
+   "engagedSessions": 0
+  },
+  {
+   "page": "/articles/implications-of-ctp-energy-science-second-interpretation",
+   "sessions": 1,
+   "engagedSessions": 0
+  },
+  {
+   "page": "/contact",
+   "sessions": 1,
+   "engagedSessions": 0
+  },
+  {
+   "page": "/dev-record/2026-11-30-record-to-date",
+   "sessions": 1,
+   "engagedSessions": 0
+  },
+  {
+   "page": "/dev-record/2026-12-18-analytics-lumirel",
+   "sessions": 1,
+   "engagedSessions": 1
+  },
+  {
+   "page": "/ecosystem",
+   "sessions": 1,
+   "engagedSessions": 0
+  },
+  {
+   "page": "/organization",
+   "sessions": 1,
+   "engagedSessions": 0
+  },
+  {
+   "page": "/ufo-uap-tranche/tranche-03",
+   "sessions": 1,
+   "engagedSessions": 0
+  }
+ ],
+ "events": [
+  {
+   "event": "page_view",
+   "eventCount": 75
+  },
+  {
+   "event": "session_start",
+   "eventCount": 44
+  },
+  {
+   "event": "user_engagement",
+   "eventCount": 30
+  },
+  {
+   "event": "first_visit",
+   "eventCount": 22
+  },
+  {
+   "event": "click",
+   "eventCount": 8
+  },
+  {
+   "event": "scroll",
+   "eventCount": 8
+  }
+ ]
+}

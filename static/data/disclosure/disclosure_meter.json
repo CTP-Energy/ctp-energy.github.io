@@ -1,0 +1,35 @@
+{
+ "github": {
+  "cloners_14d": 199,
+  "clones_14d": 515,
+  "forks_repo": 0,
+  "org": "CTPIDM",
+  "repo": "ctpidm.github.io",
+  "source": "GitHub repo traffic API, last 14 days, checked Dec 2, 2026",
+  "stars_org": 1,
+  "stars_repo": 0,
+  "uniques_14d": 1,
+  "views_14d": 19
+ },
+ "linkedin": {
+  "followers": 81,
+  "followers_source": "LinkedIn API, 2026-12-19",
+  "page": "CTP is Disclosure Movement",
+  "searches_source": "LinkedIn page notification, Dec 2, 2026",
+  "searches_this_week": 339,
+  "page_views": 239,
+  "impressions": 48626,
+  "clicks": 1365,
+  "reactions": 189,
+  "shares": 21,
+  "engagement_pct": 3.24,
+  "total_posts": 440,
+  "unique_impressions": 33682,
+  "comments": 1,
+  "comment_mentions": 0,
+  "share_mentions": 0,
+  "page_views_desktop": 102,
+  "page_views_mobile": 137
+ },
+ "updated": "2026-12-19"
+}

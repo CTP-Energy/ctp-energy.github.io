@@ -1,0 +1,258 @@
+{
+ "status": "ok",
+ "view": "demographics",
+ "updated": "2026-12-19",
+ "followers_total": 81,
+ "breakdowns": {
+  "Industry": [
+   {
+    "name": "Computer Software",
+    "followers": 8,
+    "organic": 8,
+    "paid": 0
+   },
+   {
+    "name": "Management Consulting",
+    "followers": 7,
+    "organic": 7,
+    "paid": 0
+   },
+   {
+    "name": "Research",
+    "followers": 4,
+    "organic": 4,
+    "paid": 0
+   },
+   {
+    "name": "Electrical & Electronic Manufacturing",
+    "followers": 2,
+    "organic": 2,
+    "paid": 0
+   },
+   {
+    "name": "Financial Services",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Media Production",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   }
+  ],
+  "Seniority": [
+   {
+    "name": "Senior",
+    "followers": 23,
+    "organic": 23,
+    "paid": 0
+   },
+   {
+    "name": "Entry",
+    "followers": 15,
+    "organic": 15,
+    "paid": 0
+   },
+   {
+    "name": "Director",
+    "followers": 10,
+    "organic": 10,
+    "paid": 0
+   },
+   {
+    "name": "CXO",
+    "followers": 7,
+    "organic": 7,
+    "paid": 0
+   },
+   {
+    "name": "Manager",
+    "followers": 5,
+    "organic": 5,
+    "paid": 0
+   },
+   {
+    "name": "VP",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   }
+  ],
+  "Function": [
+   {
+    "name": "Business Development",
+    "followers": 17,
+    "organic": 17,
+    "paid": 0
+   },
+   {
+    "name": "Engineering",
+    "followers": 9,
+    "organic": 9,
+    "paid": 0
+   },
+   {
+    "name": "Sales",
+    "followers": 7,
+    "organic": 7,
+    "paid": 0
+   },
+   {
+    "name": "Research",
+    "followers": 6,
+    "organic": 6,
+    "paid": 0
+   },
+   {
+    "name": "Entrepreneurship",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Program and Project Management",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Purchasing",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   }
+  ],
+  "Company size": [
+   {
+    "name": "51–200 employees",
+    "followers": 11,
+    "organic": 11,
+    "paid": 0
+   },
+   {
+    "name": "201–500 employees",
+    "followers": 9,
+    "organic": 9,
+    "paid": 0
+   },
+   {
+    "name": "10,001+ employees",
+    "followers": 8,
+    "organic": 8,
+    "paid": 0
+   },
+   {
+    "name": "2–10 employees",
+    "followers": 7,
+    "organic": 7,
+    "paid": 0
+   },
+   {
+    "name": "501–1,000 employees",
+    "followers": 7,
+    "organic": 7,
+    "paid": 0
+   },
+   {
+    "name": "11–50 employees",
+    "followers": 6,
+    "organic": 6,
+    "paid": 0
+   },
+   {
+    "name": "1 employee",
+    "followers": 5,
+    "organic": 5,
+    "paid": 0
+   },
+   {
+    "name": "1,001–5,000 employees",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   }
+  ]
+ },
+ "visitor_breakdowns": {
+  "Visitors by seniority": [
+   {
+    "name": "Senior",
+    "views": 112,
+    "desktop": 63,
+    "mobile": 49
+   },
+   {
+    "name": "Entry",
+    "views": 35,
+    "desktop": 14,
+    "mobile": 21
+   },
+   {
+    "name": "Director",
+    "views": 12,
+    "desktop": 0,
+    "mobile": 12
+   }
+  ],
+  "Visitors by function": [
+   {
+    "name": "Business Development",
+    "views": 38,
+    "desktop": 0,
+    "mobile": 38
+   },
+   {
+    "name": "Engineering",
+    "views": 15,
+    "desktop": 0,
+    "mobile": 15
+   },
+   {
+    "name": "Program and Project Management",
+    "views": 8,
+    "desktop": 8,
+    "mobile": 0
+   }
+  ],
+  "Visitors by company size": [
+   {
+    "name": "2–10 employees",
+    "views": 83,
+    "desktop": 54,
+    "mobile": 29
+   },
+   {
+    "name": "10,001+ employees",
+    "views": 18,
+    "desktop": 0,
+    "mobile": 18
+   },
+   {
+    "name": "201–500 employees",
+    "views": 16,
+    "desktop": 9,
+    "mobile": 7
+   },
+   {
+    "name": "51–200 employees",
+    "views": 12,
+    "desktop": 0,
+    "mobile": 12
+   },
+   {
+    "name": "11–50 employees",
+    "views": 9,
+    "desktop": 0,
+    "mobile": 9
+   },
+   {
+    "name": "1,001–5,000 employees",
+    "views": 6,
+    "desktop": 6,
+    "mobile": 0
+   }
+  ]
+ }
+}

@@ -1,0 +1,380 @@
+{{ $m := .Site.Data.disclosure_meter }}
+<style>
+#disclosure-linkedin-reporting a{overflow-wrap:anywhere}
+#disclosure-linkedin-reporting .dlr-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+#disclosure-linkedin-reporting .dlr-tab{appearance:none;border:1px solid var(--border-soft);background:var(--btn-bg);color:var(--btn-text);border-radius:999px;padding:9px 16px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;min-height:38px}
+#disclosure-linkedin-reporting .dlr-tab:hover{border-color:var(--hover-border)}
+#disclosure-linkedin-reporting .dlr-tab:focus-visible{outline:2px solid var(--line);outline-offset:2px}
+#disclosure-linkedin-reporting .dlr-tab[aria-selected="true"]{background:var(--link);color:var(--surface);border-color:var(--link)}
+#disclosure-linkedin-reporting .dlr-tab .dlr-lz{font-weight:400;font-size:11px;opacity:.75;margin-left:5px}
+#disclosure-linkedin-reporting .dlr-panel{display:none}
+#disclosure-linkedin-reporting .dlr-panel.on{display:block}
+#disclosure-linkedin-reporting .dlr-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#disclosure-linkedin-reporting .dlr-card{border:1px solid var(--border-soft);background:var(--surface);border-radius:10px;padding:14px 16px}
+#disclosure-linkedin-reporting .dlr-card h3{margin:0 0 10px;font-size:16px;color:var(--heading)}
+#disclosure-linkedin-reporting .dlr-card h3 span{color:var(--muted);font-weight:400;font-size:13px}
+#disclosure-linkedin-reporting .dlr-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+#disclosure-linkedin-reporting .dlr-site{width:100%;box-sizing:border-box}
+#disclosure-linkedin-reporting .dlr-site-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 14px}
+#disclosure-linkedin-reporting .dlr-site-stats .dlr-value{overflow-wrap:anywhere}
+#disclosure-linkedin-reporting .dlr-label{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+#disclosure-linkedin-reporting .dlr-value{font-size:30px;font-weight:700;line-height:1.15;color:var(--heading)}
+#disclosure-linkedin-reporting .dlr-sub{font-size:12px;color:var(--muted)}
+#disclosure-linkedin-reporting .dlr-note{font-size:12.5px;color:var(--muted);margin-top:12px;line-height:1.5}
+#disclosure-linkedin-reporting .dlr-lazy{border:1px dashed var(--border-soft);border-radius:10px;padding:22px 16px;text-align:center;color:var(--muted);line-height:1.55}
+#disclosure-linkedin-reporting .dlr-lazy b{color:var(--heading)}
+#disclosure-linkedin-reporting .dlr-rows{width:100%;border-collapse:collapse;font-size:14px}
+#disclosure-linkedin-reporting .dlr-rows td,#disclosure-linkedin-reporting .dlr-rows th{padding:9px 6px;border-bottom:1px solid var(--border-soft);text-align:left;overflow-wrap:anywhere}
+#disclosure-linkedin-reporting .dlr-rows th{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+#disclosure-linkedin-reporting .dlr-rows td.dlr-num{white-space:nowrap;text-align:right}
+#disclosure-linkedin-reporting .dm-ticker{overflow:hidden;white-space:nowrap;background:var(--blue-wash);border:1px solid var(--border-soft);border-left:4px solid var(--link);border-radius:8px;padding:10px 0;margin:0 0 14px}
+#disclosure-linkedin-reporting .dm-track{display:inline-block;animation:dlr-scroll 26s linear infinite}
+#disclosure-linkedin-reporting .dm-track span{font-size:15px;margin-right:10px}
+#disclosure-linkedin-reporting .dm-track b{color:var(--link)}
+#disclosure-linkedin-reporting .dm-track i{color:var(--muted);font-style:normal;margin-right:10px}
+@keyframes dlr-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){#disclosure-linkedin-reporting .dm-track{animation:none}}
+
+#disclosure-linkedin-reporting .dlr-chart{margin-top:14px;padding:18px 20px 14px;background:linear-gradient(180deg,var(--blue-wash),var(--surface) 55%)}
+#disclosure-linkedin-reporting .dlr-chart-head{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;margin:0 0 8px}
+#disclosure-linkedin-reporting .dlr-chart-head h3{margin:0;font-size:17px;letter-spacing:.01em}
+#disclosure-linkedin-reporting .dlr-chart-body{padding:4px 2px 0}
+#disclosure-linkedin-reporting .dlr-chart svg{display:block;width:100%;height:auto}
+#disclosure-linkedin-reporting .dlr-mode{display:inline-flex;gap:0;margin:0;margin-left:auto;flex:none}
+#disclosure-linkedin-reporting .dlr-mode button{appearance:none;background:var(--btn-bg);color:var(--btn-text);border:1px solid var(--border-soft);font:inherit;font-weight:bold;font-size:12.5px;letter-spacing:.05em;padding:7px 14px;min-height:2.25rem;cursor:pointer}
+#disclosure-linkedin-reporting .dlr-mode button:first-child{border-radius:4px 0 0 4px}
+#disclosure-linkedin-reporting .dlr-mode button:last-child{border-radius:0 4px 4px 0;border-left:0}
+#disclosure-linkedin-reporting .dlr-mode button:hover{border-color:var(--hover-border);color:var(--link-hover)}
+#disclosure-linkedin-reporting .dlr-mode button:focus-visible{outline:2px solid var(--line);outline-offset:2px;position:relative;z-index:1}
+#disclosure-linkedin-reporting .dlr-mode button[aria-pressed="true"]{background:var(--link);color:var(--surface);border-color:var(--link)}
+#disclosure-linkedin-reporting .dlr-mode button[aria-pressed="true"]:hover{color:var(--surface);filter:brightness(1.12)}
+#disclosure-linkedin-reporting .dlr-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;padding-top:10px;border-top:1px solid var(--border-soft);font-size:12.5px;color:var(--muted)}
+#disclosure-linkedin-reporting .dlr-legend span{display:inline-flex;align-items:center;gap:6px}
+#disclosure-linkedin-reporting .dlr-swatch{display:inline-block;width:12px;height:12px;border:1px solid var(--border-soft)}
+#disclosure-linkedin-reporting .dlr-hbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:center;margin:0 0 9px;font-size:13px}
+#disclosure-linkedin-reporting .dlr-hbar .dlr-hname{overflow-wrap:anywhere;color:var(--heading)}
+#disclosure-linkedin-reporting .dlr-hbar .dlr-hcount{font-weight:700;color:var(--heading);white-space:nowrap}
+#disclosure-linkedin-reporting .dlr-hbar .dlr-htrack{grid-column:1/-1;height:12px;border:1px solid var(--border-soft);border-radius:3px;background:var(--surface);overflow:hidden}
+#disclosure-linkedin-reporting .dlr-hbar .dlr-hfill{height:100%;background:var(--link);border-radius:2px}
+@media (max-width:700px){#disclosure-linkedin-reporting .dlr-site-stats{grid-template-columns:1fr 1fr}#disclosure-linkedin-reporting .dlr-chart{padding:14px 12px 10px}#disclosure-linkedin-reporting .dlr-chart-head h3{font-size:15px}#disclosure-linkedin-reporting .dlr-rows th:nth-child(4),#disclosure-linkedin-reporting .dlr-rows td:nth-child(4),#disclosure-linkedin-reporting .dlr-rows th:nth-child(7),#disclosure-linkedin-reporting .dlr-rows td:nth-child(7),#disclosure-linkedin-reporting .dlr-rows th:nth-child(8),#disclosure-linkedin-reporting .dlr-rows td:nth-child(8){display:none}#disclosure-linkedin-reporting .dlr-grid{grid-template-columns:1fr}#disclosure-linkedin-reporting .dlr-value{font-size:26px}#disclosure-linkedin-reporting .dlr-tab{flex:1 1 30%;padding:9px 6px;font-size:13px}}
+
+/* LinkedIn-analytics layout: underline tabs, metric bubble row, chart, breakdowns */
+#disclosure-linkedin-reporting .dlr-tabs{gap:2px;border-bottom:2px solid var(--border-soft);margin:0 0 16px}
+#disclosure-linkedin-reporting .dlr-tab{border:0;border-radius:8px 8px 0 0;background:transparent;color:var(--muted);padding:11px 18px 9px;border-bottom:3px solid transparent;margin-bottom:-2px}
+#disclosure-linkedin-reporting .dlr-tab:hover{color:var(--heading);background:var(--blue-wash)}
+#disclosure-linkedin-reporting .dlr-tab[aria-selected="true"]{background:transparent;color:var(--link);border-bottom-color:var(--link)}
+#disclosure-linkedin-reporting .dlr-stats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+#disclosure-linkedin-reporting .dlr-stats>div{border:1px solid var(--border-soft);border-radius:12px;padding:12px 14px;background:var(--surface)}
+#disclosure-linkedin-reporting .dlr-site-stats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+#disclosure-linkedin-reporting .dlr-site-stats>div{border:1px solid var(--border-soft);border-radius:12px;padding:12px 14px;background:var(--surface)}
+#dlr-p-overview .dlr-grid{grid-template-columns:1fr}
+#disclosure-linkedin-reporting .dlr-card>h3{font-size:17px;padding-bottom:8px;border-bottom:1px solid var(--border-soft)}
+@media (max-width:700px){#disclosure-linkedin-reporting .dlr-tab{flex:1 1 30%;padding:10px 6px 8px}}
+</style>
+<section class="block" id="disclosure-linkedin-reporting" aria-label="LinkedIn Reporting">
+  <div class="block-title">LinkedIn Reporting &mdash; {{ $m.linkedin.page }}</div>
+  <div class="block-body">
+    <p>How far the disclosure message is spreading on LinkedIn. Pick a view &mdash; each one loads only when opened, so this page stays light.</p>
+    <div class="dlr-tabs" role="tablist" aria-label="LinkedIn reporting views">
+      <button type="button" class="dlr-tab" role="tab" aria-selected="true" data-p="overview">Overview</button>
+      <button type="button" class="dlr-tab" role="tab" aria-selected="false" data-p="posts" data-src="/data/disclosure/linkedin/posts.json">Posts</button>
+      <button type="button" class="dlr-tab" role="tab" aria-selected="false" data-p="followers" data-src="/data/disclosure/linkedin/followers.json">Followers</button>
+      <button type="button" class="dlr-tab" role="tab" aria-selected="false" data-p="demographics" data-src="/data/disclosure/linkedin/demographics.json">Demographics</button>
+      <button type="button" class="dlr-tab" role="tab" aria-selected="false" data-p="meter" data-src="/data/disclosure/disclosure_meter.json">Disclosure Meter</button>
+      <button type="button" class="dlr-tab" role="tab" aria-selected="false" data-p="site" data-src="/data/disclosure/site/ga.json">Site</button>
+    </div>
+
+    <div class="dlr-panel on" id="dlr-p-overview" role="tabpanel">
+      <div class="dlr-grid">
+        <div class="dlr-card">
+          <h3>LinkedIn <span>&mdash; {{ $m.linkedin.page }}</span></h3>
+          <div class="dlr-stats">
+            <div><div class="dlr-label">Searches this week</div><div class="dlr-value">{{ $m.linkedin.searches_this_week }}</div><div class="dlr-sub">Page notification, Dec 2, 2026</div></div>
+            <div><div class="dlr-label">Followers</div><div class="dlr-value">{{ $m.linkedin.followers }}</div><div class="dlr-sub">LinkedIn API, {{ $m.updated }}</div></div>
+            <div><div class="dlr-label">Page views</div><div class="dlr-value">{{ $m.linkedin.page_views }}</div><div class="dlr-sub">Lifetime, LinkedIn API</div></div>
+            <div><div class="dlr-label">Impressions &middot; Clicks</div><div class="dlr-value" style="font-size:24px;padding-top:4px">{{ $m.linkedin.impressions }} &middot; {{ $m.linkedin.clicks }}</div><div class="dlr-sub">Lifetime, LinkedIn API</div></div>
+            <div><div class="dlr-label">Unique impressions</div><div class="dlr-value">{{ $m.linkedin.unique_impressions }}</div><div class="dlr-sub">Lifetime, LinkedIn API</div></div>
+            <div><div class="dlr-label">Page views split</div><div class="dlr-value" style="font-size:24px;padding-top:4px">{{ $m.linkedin.page_views_desktop }} &middot; {{ $m.linkedin.page_views_mobile }}</div><div class="dlr-sub">Desktop &middot; Mobile</div></div>
+          </div>
+        </div>
+        <div class="dlr-card">
+          <h3>At a glance</h3>
+          <div class="dlr-stats">
+            <div><div class="dlr-label">Total posts</div><div class="dlr-value">{{ $m.linkedin.total_posts }}</div><div class="dlr-sub">Lifetime, LinkedIn API</div></div>
+            <div><div class="dlr-label">Reactions &middot; Shares</div><div class="dlr-value" style="font-size:24px;padding-top:4px">{{ $m.linkedin.reactions }} &middot; {{ $m.linkedin.shares }}</div><div class="dlr-sub">Engagement {{ $m.linkedin.engagement_pct }}%</div></div>
+            <div><div class="dlr-label">Comments</div><div class="dlr-value">{{ $m.linkedin.comments }}</div><div class="dlr-sub">Lifetime, LinkedIn API</div></div>
+            <div><div class="dlr-label">Mentions</div><div class="dlr-value" style="font-size:24px;padding-top:4px">{{ $m.linkedin.comment_mentions }} &middot; {{ $m.linkedin.share_mentions }}</div><div class="dlr-sub">In comments &middot; In shares</div></div>
+            <div><div class="dlr-label">Updated</div><div class="dlr-value" style="font-size:20px;padding-top:6px">{{ $m.updated }}</div><div class="dlr-sub">Refreshes on the data run</div></div>
+            <div><div class="dlr-label">Source</div><div class="dlr-value" style="font-size:20px;padding-top:6px">LinkedIn API</div><div class="dlr-sub">Live data run</div></div>
+          </div>
+        </div>
+      </div>
+      
+      <div id="dlr-overview-chart"></div>
+      <script>window.__dlrOverview={labels:["Impressions","Clicks","Page views","Reactions","Followers"],values:[{{ $m.linkedin.impressions }},{{ $m.linkedin.clicks }},{{ $m.linkedin.page_views }},{{ $m.linkedin.reactions }},{{ $m.linkedin.followers }}]};</script>
+      <p class="dlr-note">Overview is the only panel in the initial page load. Posts, Followers, Demographics, the Disclosure Meter and Site each fetch a separate small JSON file on first open and are cached after that.</p>
+    </div>
+
+    <div class="dlr-panel" id="dlr-p-posts" role="tabpanel"><div class="dlr-lazy"><b>Posts</b> &mdash; loads when opened.</div></div>
+    <div class="dlr-panel" id="dlr-p-followers" role="tabpanel"><div class="dlr-lazy"><b>Followers</b> &mdash; loads when opened.</div></div>
+    <div class="dlr-panel" id="dlr-p-demographics" role="tabpanel"><div class="dlr-lazy"><b>Demographics</b> &mdash; loads when opened.</div></div>
+    <div class="dlr-panel" id="dlr-p-meter" role="tabpanel"><div class="dlr-lazy"><b>Disclosure Meter</b> &mdash; loads when opened.</div></div>
+    <div class="dlr-panel" id="dlr-p-site" role="tabpanel"><div class="dlr-lazy"><b>Site</b> &mdash; loads when opened.</div></div>
+  </div>
+</section>
+<script>
+(function(){
+  var root=document.getElementById('disclosure-linkedin-reporting');
+  if(!root) return;
+  var loaded={};
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function awaiting(panel,title,msg){
+    panel.innerHTML='<div class="dlr-lazy"><b>'+esc(title)+'</b> &mdash; awaiting authorization.<br>'+esc(msg||'')+'</div>';
+  }
+  function stat(label,value,sub){
+    return '<div><div class="dlr-label">'+esc(label)+'</div><div class="dlr-value">'+esc(value)+'</div><div class="dlr-sub">'+esc(sub)+'</div></div>';
+  }
+  function renderMeter(panel,d){
+    var li=d.linkedin||{},gh=d.github||{};
+    var tick='<span><b>'+esc(li.searches_this_week)+'</b> searches this week</span><i>&bull;</i><span><b>'+esc(li.followers)+'</b> LinkedIn followers</span><i>&bull;</i><span><b>'+esc(gh.views_14d)+'</b> repo views &middot; 14 days</span><i>&bull;</i><span><b>'+esc(gh.clones_14d)+'</b> clones &middot; 14 days</span><i>&bull;</i>';
+    panel.innerHTML=
+      '<p>How far the disclosure message is spreading &mdash; LinkedIn on top, GitHub below. Updated as the numbers come in.</p>'+
+      '<div class="dm-ticker" aria-label="Disclosure Meter ticker"><div class="dm-track">'+tick+tick+'</div></div>'+
+      '<div class="dlr-grid">'+
+      '<div class="dlr-card"><h3>LinkedIn <span>&mdash; '+esc(li.page)+'</span></h3><div class="dlr-stats">'+
+        stat('Searches this week',li.searches_this_week,'First week tracked')+
+        stat('Followers',li.followers,'Page followers')+
+        stat('Page views',li.page_views,'Lifetime, LinkedIn API')+
+        stat('Impressions · Clicks',(li.impressions||'—')+' · '+(li.clicks||'—'),'Lifetime, LinkedIn API')+
+        stat('Unique impressions',num(li.unique_impressions),'Lifetime, LinkedIn API')+
+        stat('Reactions · Shares',num(li.reactions)+' · '+num(li.shares),'Engagement '+(li.engagement_pct||0)+'%')+
+        stat('Comments',num(li.comments),'Lifetime, LinkedIn API')+
+        stat('Mentions',num(li.comment_mentions)+' · '+num(li.share_mentions),'In comments · In shares')+
+        stat('Total posts',num(li.total_posts),'Lifetime, LinkedIn API')+
+        stat('Page views split',num(li.page_views_desktop)+' · '+num(li.page_views_mobile),'Desktop · Mobile')+
+      '</div><p class="dlr-note">Searches figure from the page notification, Dec 2, 2026. Followers checked Dec 2, 2026. The searches number only moves when a new notification is logged; the rest refresh once the LinkedIn connection is authorized.</p></div>'+
+      '<div class="dlr-card"><h3>GitHub <span>&mdash; '+esc(gh.org)+' / '+esc(gh.repo)+'</span></h3><div class="dlr-stats">'+
+        stat('Repo views · 14 days',gh.views_14d,gh.uniques_14d+' unique visitor')+
+        stat('Clones · 14 days',gh.clones_14d,gh.cloners_14d+' unique cloners')+
+        stat('Stars · site repo',gh.stars_repo,gh.stars_org+' star across the CTPIDM org')+
+        stat('Forks · site repo',gh.forks_repo,'Open-source movement, early days')+
+      '</div><p class="dlr-note">Source: GitHub repo traffic, last 14 days, checked Dec 2, 2026. GitHub only keeps 14 days of traffic, so the meter snapshots it regularly to build the history.</p></div>'+
+      '</div>'+
+      '<p class="dlr-note">Last updated '+esc(d.updated)+'. No Facebook section &mdash; there is no Disclosure Movement page there to measure yet.</p>';
+  }
+  function renderRows(panel,title,rows){
+    if(!rows||!rows.length){awaiting(panel,title,'No data yet.');return;}
+    var keys=Object.keys(rows[0]);
+    var html='<div class="dlr-card"><h3>'+esc(title)+'</h3><table class="dlr-rows"><thead><tr>';
+    keys.forEach(function(k){html+='<th>'+esc(k)+'</th>';});
+    html+='</tr></thead><tbody>';
+    rows.forEach(function(r){html+='<tr>';keys.forEach(function(k){html+='<td>'+esc(r[k])+'</td>';});html+='</tr>';});
+    panel.innerHTML=html+'</tbody></table></div>';
+  }
+  function num(n){return Number(n||0).toLocaleString('en-US');}
+
+  var chartSeq=0,chartData={};
+  function chartSVG(labels,series,mode,logScale){
+    var W=720,H=230,padL=44,padR=24,padT=22,padB=36,cw=W-padL-padR,ch=H-padT-padB;
+    var svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+mode+' chart">';
+    for(var g=0;g<=4;g++){var gy=padT+ch*g/4;svg+='<line x1="'+padL+'" y1="'+gy+'" x2="'+(W-padR)+'" y2="'+gy+'" stroke="var(--border-soft)"/>';}
+    function frac(v,max){return logScale?(Math.log10(Math.max(v,1))-1)/(Math.log10(max)-1||1):(v||0)/max;}
+    if(mode==='bars'){
+      var sr=series[0],max=Math.max.apply(null,sr.values.concat([1])),step=cw/labels.length,bw=Math.min(54,step*0.6);
+      sr.values.forEach(function(v,i){var bh=ch*frac(v,max),x=padL+step*i+(step-bw)/2,y=padT+ch-bh;
+        svg+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+bh+'" rx="4" fill="'+sr.color+'"><title>'+esc(labels[i])+' · '+num(v)+'</title></rect><text x="'+(x+bw/2)+'" y="'+(y-6)+'" text-anchor="middle" font-size="12" font-weight="700" fill="var(--heading)">'+num(v)+'</text>';});
+    }else{
+      series.forEach(function(sr){
+        var max=Math.max.apply(null,sr.values.concat([1])),pts=[];
+        sr.values.forEach(function(v,i){var x=labels.length>1?padL+cw*i/(labels.length-1):padL+cw/2;var y=padT+ch-ch*frac(v,max);pts.push(x+','+y);});
+        svg+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+sr.color+'" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>';
+        pts.forEach(function(pt,i){var a=pt.split(',');svg+='<circle cx="'+a[0]+'" cy="'+a[1]+'" r="5" fill="var(--surface)" stroke="'+sr.color+'" stroke-width="4"><title>'+esc(labels[i])+' · '+num(sr.values[i])+'</title></circle><text x="'+a[0]+'" y="'+(Number(a[1])-11)+'" text-anchor="middle" font-size="12" font-weight="700" fill="var(--heading)">'+num(sr.values[i])+'</text>';});
+      });
+    }
+    labels.forEach(function(l,i){var x=mode==='bars'?padL+cw*(i+0.5)/labels.length:(labels.length>1?padL+cw*i/(labels.length-1):padL+cw/2);svg+='<text x="'+x+'" y="'+(H-12)+'" text-anchor="middle" font-size="11.5" fill="var(--muted)">'+esc(l)+'</text>';});
+    return svg+'</svg>';
+  }
+  function chart(title,labels,series,opts){
+    opts=opts||{};var mode=opts.mode||'lines';
+    var id='dlr-chart-'+(++chartSeq);chartData[id]={labels:labels,series:series,logScale:!!opts.logScale};
+    var legend=series.map(function(sr){return '<span><i class="dlr-swatch" style="background:'+sr.color+'"></i>'+esc(sr.name)+'</span>';}).join('');
+    var toggle=opts.toggle?'<div class="dlr-mode" role="group" aria-label="Chart display"><button type="button" data-mode="bars" aria-pressed="'+(mode==='bars')+'">Bars</button><button type="button" data-mode="lines" aria-pressed="'+(mode==='lines')+'">Lines</button></div>':'';
+    return '<div class="dlr-card dlr-chart" id="'+id+'"><div class="dlr-chart-head"><h3>'+esc(title)+'</h3>'+toggle+'</div><div class="dlr-chart-body">'+chartSVG(labels,series,mode,opts.logScale)+'</div><div class="dlr-legend">'+legend+'</div></div>';
+  }
+  root.addEventListener('click',function(e){
+    var btn=e.target.closest?e.target.closest('.dlr-mode button'):null;if(!btn)return;
+    var card=btn.closest('.dlr-chart'),d=chartData[card.id];if(!d)return;
+    card.querySelectorAll('.dlr-mode button').forEach(function(b){b.setAttribute('aria-pressed',b===btn?'true':'false');});
+    card.querySelector('.dlr-chart-body').innerHTML=chartSVG(d.labels,d.series,btn.getAttribute('data-mode'),d.logScale);
+  });
+  if(window.__dlrOverview){
+    document.getElementById('dlr-overview-chart').innerHTML=chart('Reach & engagement — lifetime totals, LinkedIn API',window.__dlrOverview.labels,[{name:'Count (log scale) — separate lifetime totals, not a time series',color:'var(--link)',values:window.__dlrOverview.values}],{mode:'bars',logScale:true,toggle:true});
+  }
+  function postsChart(posts){
+    if(!posts||!posts.length) return '';
+    var chrono=posts.slice().reverse();
+    return '<div style="margin-bottom:14px">'+chart('Recent posts over time — impressions & engagement',
+      chrono.map(function(p){return String(p.date).slice(5);}),
+      [{name:'Impressions per post',color:'var(--link)',values:chrono.map(function(p){return p.impressions||0;})},
+       {name:'Engagement % (own scale, lines view)',color:'var(--blue-mid)',values:chrono.map(function(p){return p.engagement_pct||0;})}],
+      {mode:'lines',toggle:true})+'</div>';
+  }
+  function renderPosts(panel,d){
+    var L=d.lifetime||{};
+    var html='<div class="dlr-grid" style="margin-bottom:14px"><div class="dlr-card"><h3>Lifetime <span>&mdash; '+(d.total_posts||0)+' posts</span></h3><div class="dlr-stats">'+
+      stat('Impressions',num(L.impressions),num(L.unique_impressions)+' unique')+
+      stat('Clicks',num(L.clicks),'Engagement '+(L.engagement_pct||0)+'%')+
+      stat('Reactions',num(L.reactions),'Lifetime')+
+      stat('Shares',num(L.shares),'Lifetime')+
+      stat('Comments',num(L.comments),'Lifetime')+
+      stat('Mentions',num(L.comment_mentions)+' · '+num(L.share_mentions),'In comments · In shares')+
+      '</div></div><div class="dlr-card"><h3>Recent posts</h3><p class="dlr-note">Latest '+(d.posts||[]).length+' posts with per-post impressions, clicks and engagement. Updated '+esc(d.updated)+'.</p></div></div>';
+    html+=postsChart(d.posts||[]);html+='<div class="dlr-card"><table class="dlr-rows"><thead><tr><th>Date</th><th>Post</th><th>Impr.</th><th>Unique</th><th>Clicks</th><th>React.</th><th>Comments</th><th>Shares</th><th>Engage</th></tr></thead><tbody>';
+    (d.posts||[]).forEach(function(p){
+      html+='<tr><td class="dlr-num">'+esc(p.date)+'</td><td><a href="'+esc(p.url)+'" target="_blank" rel="noopener">'+esc(p.title)+'</a></td><td>'+num(p.impressions)+'</td><td>'+num(p.unique_impressions)+'</td><td>'+num(p.clicks)+'</td><td>'+num(p.reactions)+'</td><td>'+num(p.comments)+'</td><td>'+num(p.shares)+'</td><td>'+esc(p.engagement_pct)+'%</td></tr>';
+    });
+    panel.innerHTML=html+'</tbody></table></div>';
+  }
+  function renderFollowers(panel,d){
+    var hist=(d.history||[]).filter(function(h){return h&&h.date&&h.followers!=null;});
+    var growth=hist.length>=2?chart('Followers over time',hist.map(function(h){return String(h.date).slice(5);}),
+      [{name:'Followers',color:'var(--link)',values:hist.map(function(h){return h.followers||0;})}],
+      {mode:'lines',toggle:true}):'';
+    panel.innerHTML='<div class="dlr-grid"><div class="dlr-card"><h3>Followers</h3><div class="dlr-stats">'+
+      stat('Total followers',num(d.followers_total),'Updated '+d.updated)+
+      stat('Organic',num(d.organic),'Paid '+num(d.paid))+
+      stat('Page views',num(d.page_views),'Lifetime')+
+      stat('Desktop · Mobile',num(d.page_views_desktop)+' · '+num(d.page_views_mobile),'Page views split')+
+      '</div></div>'+growth+
+      chart('Page views & follower split — lifetime totals',['Mobile views','Desktop views','Organic','Paid'],[{name:'Count — separate totals, not a time series',color:'var(--link)',values:[d.page_views_mobile||0,d.page_views_desktop||0,d.organic||0,d.paid||0]}],{mode:'bars'})+
+      '</div>'+(d.page_views_by_section?'<div style="margin-top:14px">'+hbars('Page views by section',d.page_views_by_section.map(function(x){return {name:x.name+' ('+num(x.desktop)+' desktop · '+num(x.mobile)+' mobile)',views:x.views};}),'name','views')+'</div>':'')+
+      '<p class="dlr-note">Real API split, updated '+esc(d.updated)+'. Follower growth line uses dated snapshots (Dec 2, 2026 page figure, then daily API snapshots) and builds from here.</p>';
+  }
+  function renderDemographics(panel,d){
+    var html='<p class="dlr-note" style="margin:0 0 12px"><b>'+num(d.followers_total)+' followers</b> total. Every group the LinkedIn API returns is listed, with organic / paid split.</p><div class="dlr-grid">';
+    Object.keys(d.breakdowns||{}).forEach(function(cat){
+      var rows=d.breakdowns[cat]||[]; var max=rows.length?rows[0].followers:1;
+      html+='<div class="dlr-card"><h3>'+esc(cat)+' <span>— followers by group</span></h3>';
+      rows.forEach(function(r){
+        var pct=Math.max(2,Math.round(100*(r.followers||0)/max));
+        html+='<div class="dlr-hbar"><span class="dlr-hname">'+esc(r.name)+'</span><span class="dlr-hcount">'+num(r.followers)+' <span style="font-weight:400;color:var(--muted)">('+num(r.organic)+' org · '+num(r.paid)+' paid)</span></span><span class="dlr-htrack"><span class="dlr-hfill" style="display:block;width:'+pct+'%"></span></span></div>';
+      });
+      html+='</div>';
+    });
+    Object.keys(d.visitor_breakdowns||{}).forEach(function(cat){
+      var rows=d.visitor_breakdowns[cat]||[]; if(!rows.length) return;
+      var max=rows[0].views||1;
+      html+='<div class="dlr-card"><h3>'+esc(cat)+' <span>— page views</span></h3>';
+      rows.forEach(function(r){
+        var pct=Math.max(2,Math.round(100*(r.views||0)/max));
+        html+='<div class="dlr-hbar"><span class="dlr-hname">'+esc(r.name)+'</span><span class="dlr-hcount">'+num(r.views)+' <span style="font-weight:400;color:var(--muted)">('+num(r.desktop)+' desktop · '+num(r.mobile)+' mobile)</span></span><span class="dlr-htrack"><span class="dlr-hfill" style="display:block;width:'+pct+'%"></span></span></div>';
+      });
+      html+='</div>';
+    });
+    panel.innerHTML=html+'</div><p class="dlr-note">Follower and page-visitor breakdowns from LinkedIn, updated '+esc(d.updated)+'. Counts are followers in each group; groups overlap, so they do not sum to the follower total.</p>';
+  }
+  function hbars(title,rows,nameKey,valKey){
+    if(!rows||!rows.length) return '';
+    var max=Math.max.apply(null,rows.map(function(r){return r[valKey]||0;}).concat([1]));
+    var html='<div class="dlr-card"><h3>'+esc(title)+'</h3>';
+    rows.forEach(function(r){
+      var pct=Math.max(2,Math.round(100*(r[valKey]||0)/max));
+      html+='<div class="dlr-hbar"><span class="dlr-hname">'+esc(r[nameKey])+'</span><span class="dlr-hcount">'+num(r[valKey])+'</span><span class="dlr-htrack"><span class="dlr-hfill" style="display:block;width:'+pct+'%"></span></span></div>';
+    });
+    return html+'</div>';
+  }
+  function renderSite(panel,d){
+    if(d.status!=='ok'){
+      panel.innerHTML='<div class="dlr-card dlr-site"><h3>Site performance <span>Google Analytics 4</span></h3><p class="dlr-note" style="margin-top:0">Site analytics switched on '+(esc(d.since||'2026-12-15'))+' and is now collecting. Visitor, session, pageview, source and device numbers appear here from the daily Google Analytics pull &mdash; real GA data only, no placeholder figures. See the <a href="https://ctpidm.github.io/privacy/">privacy policy</a> for what is collected and how to opt out.</p></div>';
+      return;
+    }
+    var t=d.totals||{},daily=d.daily||[];
+    var html='<div class="dlr-card dlr-site" style="margin-bottom:14px"><h3>Site performance <span>Google Analytics 4 &mdash; '+esc(d.range||'')+'</span></h3><div class="dlr-site-stats">'+
+      stat('Visitors',num(t.visitors),'Active users')+
+      stat('Sessions',num(t.sessions),'Visits')+
+      stat('Pageviews',num(t.pageviews),'Pages viewed')+
+      stat('Updated',d.updated,'Daily GA pull')+
+      '</div></div>';
+    var dev=hbars('Devices — visitors',d.devices,'device','activeUsers');
+    if(dev){html+='<div style="margin-bottom:14px">'+dev+'</div>';}
+    var rt=d.realtime||[];
+    if(rt.length){
+      html+='<div style="margin-bottom:14px">'+chart('Active now — last 30 minutes',
+        rt.map(function(x){return '-'+x.minutesAgo+'m';}),
+        [{name:'Active users',color:'var(--link)',values:rt.map(function(x){return x.activeUsers||0;})},
+         {name:'Pageviews',color:'var(--heading)',values:rt.map(function(x){return x.screenPageViews||0;})}],
+        {mode:'bars',toggle:true})+'</div>';
+    }
+    if(daily.length){
+      html+='<div style="margin-bottom:14px">'+chart('Site traffic over time — visitors, sessions, pageviews',
+        daily.map(function(x){return String(x.date).slice(5);}),
+        [{name:'Visitors',color:'var(--link)',values:daily.map(function(x){return x.activeUsers||0;})},
+         {name:'Sessions',color:'var(--blue-mid)',values:daily.map(function(x){return x.sessions||0;})},
+         {name:'Pageviews',color:'var(--heading)',values:daily.map(function(x){return x.screenPageViews||0;})}],
+        {mode:'lines',toggle:true})+'</div>';
+    }
+    var sm=d.summary||{};
+    if(Object.keys(sm).length){
+      function pct(v){return (Math.round((v||0)*1000)/10)+'%';}
+      function dur(v){v=Math.round(v||0);return Math.floor(v/60)+'m '+(v%60)+'s';}
+      html+='<div class="dlr-card dlr-site" style="margin-bottom:14px"><h3>All site metrics <span>Google Analytics 4 &mdash; '+esc(d.range||'')+'</span></h3><div class="dlr-site-stats">'+
+        stat('Total users',num(sm.totalUsers),'All users')+
+        stat('New users',num(sm.newUsers),'First visit')+
+        stat('Active users',num(sm.activeUsers),'Engaged or returning')+
+        stat('Engaged sessions',num(sm.engagedSessions),'10s+, conversion, or 2+ views')+
+        stat('Engagement rate',pct(sm.engagementRate),'Engaged / all sessions')+
+        stat('Avg session',dur(sm.averageSessionDuration),'Average duration')+
+        stat('Bounce rate',pct(sm.bounceRate),'Not engaged')+
+        stat('Events',num(sm.eventCount),'All events')+
+        stat('Key events',num(sm.keyEvents),'Conversions')+
+        stat('Pages / session',(Math.round((sm.screenPageViewsPerSession||0)*100)/100),'Pageviews per session')+
+        stat('Sessions / user',(Math.round((sm.sessionsPerUser||0)*100)/100),'Sessions per active user')+
+        '</div></div>';
+    }
+    html+='<div class="dlr-grid">'+hbars('Sources — sessions',d.sources,'source','sessions')+
+      hbars('Top pages — pageviews',d.top_pages,'page','screenPageViews')+
+      hbars('Channels — sessions',d.channels,'channel','sessions')+
+      hbars('Landing pages — sessions',d.landing_pages,'page','sessions')+
+      hbars('Countries — sessions',d.countries,'country','sessions')+
+      hbars('Cities — sessions',d.cities,'city','sessions')+
+      hbars('Browsers — sessions',d.browsers,'browser','sessions')+
+      hbars('Operating systems — sessions',d.systems,'system','sessions')+
+      hbars('Events — count',d.events,'event','eventCount')+'</div>';
+    if(!daily.length&&!rt.length){html+='<p class="dlr-note">Analytics switched on 2026-12-15; Google is still processing the first data. Charts populate from the daily pull as figures land.</p>';}
+    html+='<p class="dlr-note">Google Analytics 4, updated '+esc(d.updated)+'. Real GA data only. See the <a href="https://ctpidm.github.io/privacy/">privacy policy</a> for what is collected and how to opt out.</p>';
+    panel.innerHTML=html;
+  }
+  function load(tab){
+    var name=tab.getAttribute('data-p'),src=tab.getAttribute('data-src');
+    if(!src||loaded[name]) return;
+    loaded[name]=true;
+    var panel=document.getElementById('dlr-p-'+name);
+    panel.innerHTML='<div class="dlr-lazy">Loading&hellip;</div>';
+    fetch(src,{headers:{'Accept':'application/json'}}).then(function(r){
+      if(!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function(d){
+      if(name==='meter'){renderMeter(panel,d);return;}
+      if(d.status==='awaiting_authorization'){awaiting(panel,tab.textContent.replace('loads on open','').trim(),d.message);return;}
+      if(name==='posts'){renderPosts(panel,d);return;}
+      if(name==='followers'){renderFollowers(panel,d);return;}
+      if(name==='demographics'){renderDemographics(panel,d);return;}
+      if(name==='site'){renderSite(panel,d);return;}
+      renderRows(panel,name,d.rows||[]);
+    }).catch(function(){
+      loaded[name]=false;
+      panel.innerHTML='<div class="dlr-lazy"><b>Couldn&rsquo;t load.</b><br>Try opening this view again.</div>';
+    });
+  }
+  root.querySelectorAll('.dlr-tab').forEach(function(tab){
+    tab.addEventListener('click',function(){
+      root.querySelectorAll('.dlr-tab').forEach(function(x){x.setAttribute('aria-selected','false');});
+      tab.setAttribute('aria-selected','true');
+      root.querySelectorAll('.dlr-panel').forEach(function(p){p.classList.remove('on');});
+      document.getElementById('dlr-p-'+tab.getAttribute('data-p')).classList.add('on');
+      var lz=tab.querySelector('.dlr-lz'); if(lz) lz.remove();
+      load(tab);
+    });
+  });
+})();
+</script>
