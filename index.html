@@ -145,6 +145,73 @@
       </ul>
     </div>
   </section>
+  <section class="block" id="ctp-ads" aria-label="CTP Ads">
+    <div class="block-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">CTP Ads</div>
+    <div class="block-body" style="padding:0">
+            <style>
+              .sky-rot{position:relative;width:100%;aspect-ratio:154/638;overflow:hidden}
+              .sky-rot a{position:absolute;inset:0;display:block;line-height:0;opacity:0;pointer-events:none;transition:opacity 1.5s ease}
+              .sky-rot a.on{opacity:1;pointer-events:auto}
+              .sky-rot img{display:block;width:100%;height:auto}
+            </style>
+            <div class="sky-rot">
+              <a href="https://ctp-eos.github.io/sponsors/" target="_blank" rel="noopener noreferrer" aria-label="CTP-EOS — Become a corporate sponsor">
+                <picture><source media="(max-width: 800px)" data-srcset="/assets/branding/ctp-eos-sponsors-skyscraper-154.jpg" /><img data-src="/assets/branding/ctp-eos-sponsors-skyscraper.jpg" alt="CTP-EOS — The Disclosure Linux. Become a corporate sponsor." width="154" height="638" /></picture>
+              </a>
+              <a href="https://github.com/ctp-eos" target="_blank" rel="noopener noreferrer" aria-label="CTP-EOS — The Disclosure Linux">
+                <picture><source media="(max-width: 800px)" data-srcset="/assets/branding/ctp-eos-skyscraper-154.jpg" /><img data-src="/assets/branding/ctp-eos-skyscraper.jpg" alt="CTP-EOS — The Disclosure Linux. The extraterrestrial operating system from C-domain." width="154" height="638" /></picture>
+              </a>
+              <a href="https://ctp-eos.github.io/sponsors/" target="_blank" rel="noopener noreferrer" aria-label="CTP-EOS — Become a corporate sponsor">
+                <picture><source media="(max-width: 800px)" data-srcset="/assets/branding/ctp-eos-sponsors-skyscraper-nh-154.jpg" /><img data-src="/assets/branding/ctp-eos-sponsors-skyscraper-nh.jpg" alt="CTP-EOS — The Disclosure Linux. The non-human operating system from C-domain. Become a corporate sponsor." width="154" height="638" /></picture>
+              </a>
+              <a href="https://github.com/ctp-eos" target="_blank" rel="noopener noreferrer" aria-label="CTP-EOS — The Disclosure Linux">
+                <picture><source media="(max-width: 800px)" data-srcset="/assets/branding/ctp-eos-skyscraper-nh-154.jpg" /><img data-src="/assets/branding/ctp-eos-skyscraper-nh.jpg" alt="CTP-EOS — The Disclosure Linux. The non-human operating system from C-domain." width="154" height="638" /></picture>
+              </a>
+              <a href="https://ctp-eos.github.io/sponsors/" target="_blank" rel="noopener noreferrer" aria-label="CTP-EOS — Become a corporate sponsor">
+                <picture><source media="(max-width: 800px)" data-srcset="/assets/branding/ctp-eos-sponsors-skyscraper-hc-154.jpg" /><img data-src="/assets/branding/ctp-eos-sponsors-skyscraper-hc.jpg" alt="CTP-EOS — The Disclosure Linux. The higher-consciousness operating system from C-domain. Become a corporate sponsor." width="154" height="638" /></picture>
+              </a>
+              <a href="https://github.com/ctp-eos" target="_blank" rel="noopener noreferrer" aria-label="CTP-EOS — The Disclosure Linux">
+                <picture><source media="(max-width: 800px)" data-srcset="/assets/branding/ctp-eos-skyscraper-hc-154.jpg" /><img data-src="/assets/branding/ctp-eos-skyscraper-hc.jpg" alt="CTP-EOS — The Disclosure Linux. The higher-consciousness operating system from C-domain." width="154" height="638" /></picture>
+              </a>
+              <a href="https://www.patreon.com/findsp" target="_blank" rel="noopener noreferrer" aria-label="FIN-DSP on Patreon">
+                <picture><source media="(max-width: 800px)" data-srcset="/assets/sponsored-ads/findsp-patreon-skyscraper-154.jpg" /><img data-src="/assets/sponsored-ads/findsp-patreon-skyscraper.jpg" alt="FIN-DSP on Patreon — Support the music development community" width="154" height="638" /></picture>
+              </a>
+            </div>
+            <script>
+            (function(){
+              var rot=document.querySelector('#ctp-ads .sky-rot');
+              if(!rot || rot.dataset.skyInit) return;
+              rot.dataset.skyInit='1';
+              var items=rot.querySelectorAll('a');
+              if(items.length<2) return;
+              function hydrate(a){
+                var s=a.querySelector('source');
+                if(s && s.hasAttribute('data-srcset')){ s.setAttribute('srcset',s.getAttribute('data-srcset')); s.removeAttribute('data-srcset'); }
+                var img=a.querySelector('img');
+                if(img && img.hasAttribute('data-src')){ img.setAttribute('src',img.getAttribute('data-src')); img.removeAttribute('data-src'); }
+              }
+              var cur=Math.floor(Math.random()*items.length);
+              hydrate(items[cur]); items[cur].classList.add('on');
+              var skyTimer=null, skyVisible=false;
+              function skyStart(){ if(skyTimer) return;
+                skyTimer=setInterval(function(){ var next;
+                  do{ next=Math.floor(Math.random()*items.length); }while(next===cur);
+                  hydrate(items[next]); items[cur].classList.remove('on');
+                  items[next].classList.add('on'); cur=next; },6000); }
+              function skyStop(){ if(skyTimer){ clearInterval(skyTimer); skyTimer=null; } }
+              function skySync(){ if(skyVisible && !document.hidden){ skyStart(); } else { skyStop(); } }
+              document.addEventListener('visibilitychange',skySync);
+              if(window.IntersectionObserver){
+                var sObs=new IntersectionObserver(function(entries){
+                  skyVisible=!!(entries[0] && entries[0].isIntersecting); skySync();
+                }, { rootMargin: '400px' });
+                sObs.observe(rot);
+              } else { skyVisible=true; }
+              skySync();
+            })();
+            </script>
+    </div>
+  </section>
   <section class="block" aria-label="CTPVerse ecosystem">
     <div class="block-title">CTPVerse Ecosystem</div>
     <div class="block-body" style="padding:4px 10px">

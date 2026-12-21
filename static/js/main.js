@@ -161,4 +161,60 @@
     var right=document.querySelector('.col-right');
     if(bu && right && !right.contains(bu)){ right.appendChild(bu); }
   })();
+
+  /* ---------- CTP Ads skyscrapers under Main Menu (CTP-EOS + FIN-DSP only) ---------- */
+  (function(){
+    if(document.getElementById('ctp-ads')) return;
+    var left=document.querySelector('.col-left');
+    var menu=left && left.querySelector('section[aria-label="Main menu"]');
+    if(!menu) return;
+    var ads=[
+    ['https://ctp-eos.github.io/sponsors/','CTP-EOS — Become a corporate sponsor','/assets/branding/ctp-eos-sponsors-skyscraper-154.jpg','/assets/branding/ctp-eos-sponsors-skyscraper.jpg','CTP-EOS — The Disclosure Linux. Become a corporate sponsor.'],
+    ['https://github.com/ctp-eos','CTP-EOS — The Disclosure Linux','/assets/branding/ctp-eos-skyscraper-154.jpg','/assets/branding/ctp-eos-skyscraper.jpg','CTP-EOS — The Disclosure Linux. The extraterrestrial operating system from C-domain.'],
+    ['https://ctp-eos.github.io/sponsors/','CTP-EOS — Become a corporate sponsor','/assets/branding/ctp-eos-sponsors-skyscraper-nh-154.jpg','/assets/branding/ctp-eos-sponsors-skyscraper-nh.jpg','CTP-EOS — The Disclosure Linux. The non-human operating system from C-domain. Become a corporate sponsor.'],
+    ['https://github.com/ctp-eos','CTP-EOS — The Disclosure Linux','/assets/branding/ctp-eos-skyscraper-nh-154.jpg','/assets/branding/ctp-eos-skyscraper-nh.jpg','CTP-EOS — The Disclosure Linux. The non-human operating system from C-domain.'],
+    ['https://ctp-eos.github.io/sponsors/','CTP-EOS — Become a corporate sponsor','/assets/branding/ctp-eos-sponsors-skyscraper-hc-154.jpg','/assets/branding/ctp-eos-sponsors-skyscraper-hc.jpg','CTP-EOS — The Disclosure Linux. The higher-consciousness operating system from C-domain. Become a corporate sponsor.'],
+    ['https://github.com/ctp-eos','CTP-EOS — The Disclosure Linux','/assets/branding/ctp-eos-skyscraper-hc-154.jpg','/assets/branding/ctp-eos-skyscraper-hc.jpg','CTP-EOS — The Disclosure Linux. The higher-consciousness operating system from C-domain.'],
+    ['https://www.patreon.com/findsp','FIN-DSP on Patreon','/assets/sponsored-ads/findsp-patreon-skyscraper-154.jpg','/assets/sponsored-ads/findsp-patreon-skyscraper.jpg','FIN-DSP on Patreon — Support the music development community']
+    ];
+    var sec=document.createElement('section');
+    sec.className='block'; sec.id='ctp-ads'; sec.setAttribute('aria-label','CTP Ads');
+    var html='<div class="block-title" style="font-family:Tahoma,Verdana,sans-serif;font-size:12px;letter-spacing:.07em;">CTP Ads</div>'
+      +'<div class="block-body" style="padding:0">'
+      +'<style>.sky-rot{position:relative;width:100%;aspect-ratio:154/638;overflow:hidden}'
+      +'.sky-rot a{position:absolute;inset:0;display:block;line-height:0;opacity:0;pointer-events:none;transition:opacity 1.5s ease}'
+      +'.sky-rot a.on{opacity:1;pointer-events:auto}.sky-rot img{display:block;width:100%;height:auto}</style>'
+      +'<div class="sky-rot">';
+    ads.forEach(function(ad){
+      html+='<a href="'+ad[0]+'" target="_blank" rel="noopener noreferrer" aria-label="'+ad[1]+'">'
+        +'<picture><source media="(max-width: 800px)" data-srcset="'+ad[2]+'" />'
+        +'<img data-src="'+ad[3]+'" alt="'+ad[4]+'" width="154" height="638" /></picture></a>';
+    });
+    html+='</div></div>';
+    sec.innerHTML=html;
+    menu.parentNode.insertBefore(sec, menu.nextSibling);
+    var rot=sec.querySelector('.sky-rot'), items=rot.querySelectorAll('a');
+    function hydrate(a){
+      var s=a.querySelector('source');
+      if(s && s.hasAttribute('data-srcset')){ s.setAttribute('srcset',s.getAttribute('data-srcset')); s.removeAttribute('data-srcset'); }
+      var img=a.querySelector('img');
+      if(img && img.hasAttribute('data-src')){ img.setAttribute('src',img.getAttribute('data-src')); img.removeAttribute('data-src'); }
+    }
+    var cur=Math.floor(Math.random()*items.length);
+    hydrate(items[cur]); items[cur].classList.add('on');
+    var timer=null, visible=false;
+    function start(){ if(timer) return;
+      timer=setInterval(function(){ var next;
+        do{ next=Math.floor(Math.random()*items.length); }while(next===cur);
+        hydrate(items[next]); items[cur].classList.remove('on');
+        items[next].classList.add('on'); cur=next; },6000); }
+    function stop(){ if(timer){ clearInterval(timer); timer=null; } }
+    function sync(){ if(visible && !document.hidden){ start(); } else { stop(); } }
+    document.addEventListener('visibilitychange',sync);
+    if(window.IntersectionObserver){
+      new IntersectionObserver(function(e){ visible=!!(e[0] && e[0].isIntersecting); sync(); },
+        { rootMargin:'400px' }).observe(rot);
+    } else { visible=true; }
+    sync();
+  })();
 })();
