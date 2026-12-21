@@ -1661,3 +1661,9 @@ pre{overflow-x:auto}
 .block-body figure,.article-body figure,article figure{margin:12px 0}
 .block-body figcaption,.article-body figcaption,article figcaption{font-size:8pt;line-height:1.45;font-style:italic;color:var(--muted);margin-top:6px}
 .block-body figcaption b,.block-body figcaption strong{font-size:inherit}
+
+/* Business Units at the bottom of the right column (Dec 20 2026): right
+   column stretches full layout height; Business Units anchors to its
+   bottom, filling the empty space below Contact. */
+.col-right{display:flex;flex-direction:column}
+.col-right>section[aria-label="Business units"]{margin-top:auto}

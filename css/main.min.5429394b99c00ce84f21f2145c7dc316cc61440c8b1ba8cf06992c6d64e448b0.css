@@ -14,3 +14,4 @@ pre{overflow-x:auto}
 .hero-bar{display:flex;align-items:center;gap:12px}.hero-caption{font-family:Orbitron,Tahoma,Verdana,sans-serif;font-size:13px;font-weight:700;letter-spacing:.04em;line-height:1.45;color:#f5f7fa;margin:0;flex:1 1 auto;min-width:0;overflow-wrap:anywhere;text-decoration:none}a.hero-caption[href]:hover{color:#5ed4ff;text-decoration:underline;text-underline-offset:3px}a.hero-caption[href]:focus-visible{outline:2px solid #5ed4ff;outline-offset:2px}@media(max-width:680px){.hero-bar{gap:8px}.hero-caption{font-size:12px}}
 
 .block-body figure,.article-body figure,article figure{margin:12px 0}.block-body figcaption,.article-body figcaption,article figcaption{font-size:8pt;line-height:1.45;font-style:italic;color:var(--muted);margin-top:6px}.block-body figcaption b,.block-body figcaption strong{font-size:inherit}
+.col-right{display:flex;flex-direction:column}.col-right>section[aria-label="Business units"]{margin-top:auto}
