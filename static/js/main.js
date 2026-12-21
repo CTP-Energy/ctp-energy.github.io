@@ -154,4 +154,11 @@
       }
     });
   }
+
+  /* ---------- Business Units on the right side ---------- */
+  (function(){
+    var bu=document.querySelector('section[aria-label="Business units"]');
+    var right=document.querySelector('.col-right');
+    if(bu && right && !right.contains(bu)){ right.appendChild(bu); }
+  })();
 })();
