@@ -8,6 +8,7 @@
 {{ .Content }}
     </div>
   </section>
+{{ if eq .RelPermalink "/ctp-is-disclosure/" }}{{ partial "magazine-linkedin-reporting.html" . }}{{ end }}
 </main>
 {{ partial "sidebar-right.html" . }}
 </div>

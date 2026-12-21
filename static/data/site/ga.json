@@ -1,0 +1,271 @@
+{
+ "status": "ok",
+ "updated": "2026-12-20",
+ "realtime": [],
+ "range": "last 28 days",
+ "totals": {
+  "visitors": 9,
+  "sessions": 14,
+  "pageviews": 54
+ },
+ "daily": [
+  {
+   "date": "2026-12-19",
+   "activeUsers": 9,
+   "sessions": 14,
+   "screenPageViews": 54
+  }
+ ],
+ "sources": [
+  {
+   "source": "(direct) / (none)",
+   "sessions": 13
+  },
+  {
+   "source": "(not set)",
+   "sessions": 3
+  },
+  {
+   "source": "linkedin.com / referral",
+   "sessions": 1
+  }
+ ],
+ "top_pages": [
+  {
+   "page": "/ctp-is-disclosure/",
+   "screenPageViews": 16
+  },
+  {
+   "page": "/",
+   "screenPageViews": 15
+  },
+  {
+   "page": "/site-traffic/",
+   "screenPageViews": 8
+  },
+  {
+   "page": "/staff/",
+   "screenPageViews": 6
+  },
+  {
+   "page": "/topics/",
+   "screenPageViews": 2
+  },
+  {
+   "page": "/ctpsci/",
+   "screenPageViews": 1
+  },
+  {
+   "page": "/expanding-visions-c-domain/ev-50/",
+   "screenPageViews": 1
+  },
+  {
+   "page": "/syndicated/upi-iv-day-14-living-as-a-fully-conscious-being-f22b70f2/",
+   "screenPageViews": 1
+  },
+  {
+   "page": "/topics/amiga/",
+   "screenPageViews": 1
+  },
+  {
+   "page": "/topics/contemporary-spirituality/",
+   "screenPageViews": 1
+  }
+ ],
+ "devices": [
+  {
+   "device": "desktop",
+   "activeUsers": 5
+  },
+  {
+   "device": "mobile",
+   "activeUsers": 4
+  }
+ ],
+ "summary": {
+  "totalUsers": 9,
+  "newUsers": 9,
+  "activeUsers": 9,
+  "engagedSessions": 9,
+  "engagementRate": 0.6428571428571429,
+  "averageSessionDuration": 176.43195885714286,
+  "bounceRate": 0.35714285714285715,
+  "eventCount": 129,
+  "keyEvents": 0,
+  "screenPageViewsPerSession": 3.857142857142857,
+  "sessionsPerUser": 1.5555555555555556
+ },
+ "countries": [
+  {
+   "country": "United States",
+   "activeUsers": 3,
+   "sessions": 8
+  },
+  {
+   "country": "Singapore",
+   "activeUsers": 3,
+   "sessions": 3
+  },
+  {
+   "country": "United Kingdom",
+   "activeUsers": 2,
+   "sessions": 2
+  },
+  {
+   "country": "China",
+   "activeUsers": 1,
+   "sessions": 1
+  }
+ ],
+ "cities": [
+  {
+   "city": "Clearwater",
+   "activeUsers": 2,
+   "sessions": 5
+  },
+  {
+   "city": "Singapore",
+   "activeUsers": 3,
+   "sessions": 3
+  },
+  {
+   "city": "",
+   "activeUsers": 2,
+   "sessions": 2
+  },
+  {
+   "city": "Orlando",
+   "activeUsers": 1,
+   "sessions": 2
+  },
+  {
+   "city": "Beijing",
+   "activeUsers": 1,
+   "sessions": 1
+  },
+  {
+   "city": "Winter Haven",
+   "activeUsers": 1,
+   "sessions": 1
+  },
+  {
+   "city": "Wuhan",
+   "activeUsers": 1,
+   "sessions": 1
+  }
+ ],
+ "browsers": [
+  {
+   "browser": "Chrome",
+   "activeUsers": 7,
+   "sessions": 12
+  },
+  {
+   "browser": "Safari (in-app)",
+   "activeUsers": 2,
+   "sessions": 2
+  }
+ ],
+ "systems": [
+  {
+   "system": "Windows",
+   "activeUsers": 5,
+   "sessions": 7
+  },
+  {
+   "system": "Android",
+   "activeUsers": 2,
+   "sessions": 5
+  },
+  {
+   "system": "iOS",
+   "activeUsers": 2,
+   "sessions": 2
+  }
+ ],
+ "channels": [
+  {
+   "channel": "Direct",
+   "sessions": 13,
+   "engagedSessions": 9
+  },
+  {
+   "channel": "Unassigned",
+   "sessions": 3,
+   "engagedSessions": 0
+  },
+  {
+   "channel": "Organic Social",
+   "sessions": 1,
+   "engagedSessions": 0
+  }
+ ],
+ "landing_pages": [
+  {
+   "page": "/",
+   "sessions": 6,
+   "engagedSessions": 5
+  },
+  {
+   "page": "/ctp-is-disclosure",
+   "sessions": 3,
+   "engagedSessions": 2
+  },
+  {
+   "page": "/site-traffic",
+   "sessions": 2,
+   "engagedSessions": 1
+  },
+  {
+   "page": "/expanding-visions-c-domain/ev-50",
+   "sessions": 1,
+   "engagedSessions": 0
+  },
+  {
+   "page": "/topics",
+   "sessions": 1,
+   "engagedSessions": 0
+  },
+  {
+   "page": "/topics/amiga",
+   "sessions": 1,
+   "engagedSessions": 1
+  },
+  {
+   "page": "/topics/environment-climate",
+   "sessions": 1,
+   "engagedSessions": 0
+  },
+  {
+   "page": "/topics/physics-preprints",
+   "sessions": 1,
+   "engagedSessions": 0
+  }
+ ],
+ "events": [
+  {
+   "event": "page_view",
+   "eventCount": 54
+  },
+  {
+   "event": "user_engagement",
+   "eventCount": 48
+  },
+  {
+   "event": "session_start",
+   "eventCount": 14
+  },
+  {
+   "event": "first_visit",
+   "eventCount": 9
+  },
+  {
+   "event": "scroll",
+   "eventCount": 3
+  },
+  {
+   "event": "click",
+   "eventCount": 1
+  }
+ ]
+}

@@ -1,0 +1,246 @@
+{
+ "status": "ok",
+ "view": "demographics",
+ "updated": "2026-12-19",
+ "followers_total": 36,
+ "breakdowns": {
+  "Industry": [
+   {
+    "name": "Research",
+    "followers": 2,
+    "organic": 2,
+    "paid": 0
+   },
+   {
+    "name": "Electrical & Electronic Manufacturing",
+    "followers": 2,
+    "organic": 2,
+    "paid": 0
+   },
+   {
+    "name": "Computer Software",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Semiconductors",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Management Consulting",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Financial Services",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Construction",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Professional Training & Coaching",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Plastics",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Media Production",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Capital Markets",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Graphic Design",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   }
+  ],
+  "Seniority": [
+   {
+    "name": "Entry",
+    "followers": 5,
+    "organic": 5,
+    "paid": 0
+   },
+   {
+    "name": "Senior",
+    "followers": 3,
+    "organic": 3,
+    "paid": 0
+   },
+   {
+    "name": "Manager",
+    "followers": 3,
+    "organic": 3,
+    "paid": 0
+   },
+   {
+    "name": "Director",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "VP",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "CXO",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   }
+  ],
+  "Function": [
+   {
+    "name": "Business Development",
+    "followers": 4,
+    "organic": 4,
+    "paid": 0
+   },
+   {
+    "name": "Engineering",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Entrepreneurship",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Healthcare Services",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Military and Protective Services",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Program and Project Management",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Purchasing",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Research",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "Sales",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   }
+  ],
+  "Company size": [
+   {
+    "name": "51\u2013200 employees",
+    "followers": 4,
+    "organic": 4,
+    "paid": 0
+   },
+   {
+    "name": "2\u201310 employees",
+    "followers": 3,
+    "organic": 3,
+    "paid": 0
+   },
+   {
+    "name": "11\u201350 employees",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "10,001+ employees",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   },
+   {
+    "name": "201\u2013500 employees",
+    "followers": 1,
+    "organic": 1,
+    "paid": 0
+   }
+  ]
+ },
+ "visitor_breakdowns": {
+  "Visitors by seniority": [
+   {
+    "name": "Senior",
+    "views": 45,
+    "desktop": 20,
+    "mobile": 25
+   },
+   {
+    "name": "Entry",
+    "views": 14,
+    "desktop": 0,
+    "mobile": 14
+   }
+  ],
+  "Visitors by function": [
+   {
+    "name": "Business Development",
+    "views": 11,
+    "desktop": 0,
+    "mobile": 11
+   }
+  ],
+  "Visitors by company size": [
+   {
+    "name": "2\u201310 employees",
+    "views": 29,
+    "desktop": 17,
+    "mobile": 12
+   },
+   {
+    "name": "51\u2013200 employees",
+    "views": 19,
+    "desktop": 0,
+    "mobile": 19
+   }
+  ]
+ }
+}

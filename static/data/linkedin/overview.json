@@ -1,0 +1,75 @@
+{
+ "status": "ok",
+ "view": "overview",
+ "updated": "2026-12-19",
+ "page": "CTP Magazine",
+ "vanity": "ctp-magazine",
+ "linkedin_url": "https://www.linkedin.com/company/ctp-magazine/",
+ "followers": 36,
+ "organic": 14,
+ "paid": 0,
+ "page_views": 104,
+ "page_views_desktop": 32,
+ "page_views_mobile": 72,
+ "page_views_by_section": [
+  {
+   "name": "Overview",
+   "views": 84,
+   "desktop": 22,
+   "mobile": 62
+  },
+  {
+   "name": "About",
+   "views": 11,
+   "desktop": 7,
+   "mobile": 4
+  },
+  {
+   "name": "Jobs",
+   "views": 5,
+   "desktop": 2,
+   "mobile": 3
+  },
+  {
+   "name": "Products",
+   "views": 0,
+   "desktop": 0,
+   "mobile": 0
+  },
+  {
+   "name": "People",
+   "views": 4,
+   "desktop": 1,
+   "mobile": 3
+  },
+  {
+   "name": "Life at",
+   "views": 0,
+   "desktop": 0,
+   "mobile": 0
+  },
+  {
+   "name": "Careers",
+   "views": 5,
+   "desktop": 2,
+   "mobile": 3
+  },
+  {
+   "name": "Insights",
+   "views": 0,
+   "desktop": 0,
+   "mobile": 0
+  }
+ ],
+ "total_posts": 104,
+ "impressions": 17878,
+ "unique_impressions": 12238,
+ "clicks": 713,
+ "reactions": 83,
+ "comments": 21,
+ "shares": 3,
+ "comment_mentions": 0,
+ "share_mentions": 0,
+ "engagement_pct": 4.59,
+ "source": "LinkedIn API"
+}

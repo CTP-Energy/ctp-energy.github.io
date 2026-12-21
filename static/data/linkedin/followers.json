@@ -1,0 +1,68 @@
+{
+ "status": "ok",
+ "view": "followers",
+ "updated": "2026-12-19",
+ "followers_total": 36,
+ "organic": 14,
+ "paid": 0,
+ "page_views": 104,
+ "page_views_desktop": 32,
+ "page_views_mobile": 72,
+ "page_views_by_section": [
+  {
+   "name": "Overview",
+   "views": 84,
+   "desktop": 22,
+   "mobile": 62
+  },
+  {
+   "name": "About",
+   "views": 11,
+   "desktop": 7,
+   "mobile": 4
+  },
+  {
+   "name": "Jobs",
+   "views": 5,
+   "desktop": 2,
+   "mobile": 3
+  },
+  {
+   "name": "Products",
+   "views": 0,
+   "desktop": 0,
+   "mobile": 0
+  },
+  {
+   "name": "People",
+   "views": 4,
+   "desktop": 1,
+   "mobile": 3
+  },
+  {
+   "name": "Life at",
+   "views": 0,
+   "desktop": 0,
+   "mobile": 0
+  },
+  {
+   "name": "Careers",
+   "views": 5,
+   "desktop": 2,
+   "mobile": 3
+  },
+  {
+   "name": "Insights",
+   "views": 0,
+   "desktop": 0,
+   "mobile": 0
+  }
+ ],
+ "history": [
+  {
+   "date": "2026-12-19",
+   "followers": 36,
+   "source": "LinkedIn API"
+  }
+ ]
+}

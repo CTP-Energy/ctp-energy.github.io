@@ -143,10 +143,11 @@
   }
 
   /* ---------- CTP Magazine Traffic Stats above Press Room ---------- */
-  if(!document.querySelector('a[href="https://ctp-magazine.github.io/site-traffic/"]')){
+  document.querySelectorAll('a[href="https://ctp-magazine.github.io/site-traffic/"]').forEach(function(x){x.href='/ctp-is-disclosure/#magazine-linkedin-reporting';});
+  if(!document.querySelector('a[href="/ctp-is-disclosure/#magazine-linkedin-reporting"]')){
     document.querySelectorAll('a[href="/press-room/"]').forEach(function(pr){
       var a=document.createElement('a');
-      a.href='https://ctp-magazine.github.io/site-traffic/';
+      a.href='/ctp-is-disclosure/#magazine-linkedin-reporting';
       a.textContent='CTP Magazine Traffic Stats';
       if(pr.parentElement && pr.parentElement.tagName==='LI'){
         var li=document.createElement('li'); li.appendChild(a);
