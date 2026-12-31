@@ -635,4 +635,12 @@
   </url><url>
     <loc>https://ctp-energy.github.io/articles/2022-11-12-introduction-to-ctp-energy-science-basic-background/</loc>
     <lastmod>2022-11-12T00:00:00+00:00</lastmod>
-  </url></urlset>
+  </url>  <url>
+    <loc>https://ctp-energy.github.io/staff/</loc>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
+  </url>
+  <url>
+    <loc>https://ctp-energy.github.io/staff/translator/</loc>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
+  </url>
+</urlset>
