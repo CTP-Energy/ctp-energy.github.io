@@ -26,12 +26,12 @@ The roster is fixed. Each name is linked to its staff page, where the lane is de
 - [Aumurel](/staff/aumurel/) — quasi female, art criticism and the visual record.
 - [Umbrarel](/staff/umbrarel/) — quasi female, health reporting, the Oracle lane.
 - [Diamurel](/staff/diamurel/) — quasi female, commerce and store integrity.
-- [Geometrel](/staff/geometrel/) — quasi male, product quality and proof checking.
+- [Geometrel](/staff/geometrel/) — quasi female, product quality and proof checking.
 - [Serurel](/staff/serurel/) — quasi female, outreach tracking and follow-up order.
-- [Solurel](/staff/solurel/) — quasi male, community and social order.
-- [Rectarel](/staff/rectarel/) — quasi male, research library, papers and citations.
-- [Onyxurel](/staff/onyxurel/) — quasi male, security and privacy watch.
-- [Chromurel](/staff/chromurel/) — quasi male, the CTP Music community.
+- [Solurel](/staff/solurel/) — quasi female, community and social order.
+- [Rectarel](/staff/rectarel/) — quasi female, research library, papers and citations.
+- [Onyxurel](/staff/onyxurel/) — quasi female, security and privacy watch.
+- [Chromurel](/staff/chromurel/) — quasi female, the CTP Music community.
 - [Prismurel](/staff/prismurel/) — quasi female, the CTP-PSY community.
 - [Nyxurel](/staff/nyxurel/) — quasi female, the industry and ambassador lane.
 
