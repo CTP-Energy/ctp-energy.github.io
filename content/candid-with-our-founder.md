@@ -7,6 +7,9 @@ image: /assets/hero/founder-interview-ctp-energy-hero.jpg
 draft: false
 ---
 
+<style>/* CTPVerse protocol: founder interview question headings in Orbitron */
+h2[id]{font-family:"Orbitron",sans-serif;}</style>
+
 ![Interview with Our Founder — Resofactor, Founder of the CTPVerse](/assets/hero/founder-interview-ctp-energy-hero.jpg)
 
 **An interview with Resofactor, Founder of the CTPVerse**
